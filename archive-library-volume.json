@@ -1,0 +1,24 @@
+{
+  "id": "working-system",
+  "title": "The Working System",
+  "cat": "Research & Systems",
+  "year": "2026",
+  "repo": "session-archive",
+  "live": "https://swappy-ops.github.io/case-studies/",
+  "video": "",
+  "tagline": "542 sessions, one operating system",
+  "stack": ["OpenCode DB", "Python", "Archive Language"],
+  "problem": "The work is not a set of projects. It is a repeatable operating system: brief, build, verify, deploy, handoff. The system lives across 542 sessions and is re-learned every time a new agent starts from zero. The cost is not only $40.17. It is the repeated explanation of the same visual rules, model routing, deploy cache issue and scope constraints.",
+  "thinking": "Treat the archive as evidence, not memory. Separate the short voice from the pasted briefs. Count what repeats. Name the visual language. Turn each repeated correction into a preflight. The core philosophy is the same as the portfolio: one archive, many views. The content stays connected. The perspective changes.",
+  "evidence": [
+    "542 sessions, 1,512 user messages, 22,287 assistant messages, 23,407 tool calls, $40.17 recorded spend",
+    "301 sessions are one prompt; 30 sessions carry 10 or more prompts; the top 50 sessions carry 50.4% of tool calls",
+    "December is 52.4% of sessions, 57.0% of prompts and 84.8% of tool calls, on 12.6% of recorded spend",
+    "opencode-go/qwen3.6-plus used 14 sessions and $27.78, 69.2% of all recorded spend; Stars & Pines used 18 sessions and $28.81, 71.7%",
+    "58 compactions across 34 sessions; 150 model switches; 92 agent switches",
+    "136 sessions mention screenshots, Playwright, browser, Brave or Chrome; the same verification script is rewritten many times",
+    "Archive Language v0.5.1: graphite #131009, chalk #F2EEE2, signal #E4572E, Space Grotesk, IBM Plex Sans, IBM Plex Mono, zero radius, hairlines",
+    "The helpdesk world runs on a 7s beat, 22 motion families, organic detune of 3% to 18%, and events that answer each other"
+  ],
+  "should": "Turn the study into WORKING-SYSTEM.md, visual-language.json, verify-visual.mjs, deploy-checklist.md and model-policy.md at the root of every active project. Run the first inheritance test on FinalPortfolio and Portfolio Helpdesk. If the next project can inherit the tokens, the rules and the verification harness without re-explaining them, the system works."
+}

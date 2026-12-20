@@ -1,0 +1,275 @@
+{
+  "title": "The Working System",
+  "subtitle": "A case study over 542 sessions",
+  "range": "2026-05-12 to 2026-12-20",
+  "totals": {
+    "sessions": 542,
+    "sessions_with_user_messages": 530,
+    "user_messages": 1512,
+    "assistant_messages": 22287,
+    "tool_calls": 23407,
+    "cost_usd": 40.17,
+    "tokens_input": 65932885,
+    "tokens_output": 9100123,
+    "tokens_reasoning": 6875724,
+    "tokens_cache_read": 2696486421,
+    "compactions": 58,
+    "sessions_with_compaction": 34,
+    "model_switches": 150,
+    "agent_switches": 92
+  },
+  "months": [
+    {"month": "2026-05", "sessions": 76, "user_messages": 248, "tool_calls": 984, "cost_usd": 1.23},
+    {"month": "2026-07", "sessions": 3, "user_messages": 19, "tool_calls": 137, "cost_usd": 2.50},
+    {"month": "2026-08", "sessions": 50, "user_messages": 145, "tool_calls": 1138, "cost_usd": 26.04},
+    {"month": "2026-10", "sessions": 17, "user_messages": 39, "tool_calls": 122, "cost_usd": 4.35},
+    {"month": "2026-11", "sessions": 112, "user_messages": 199, "tool_calls": 1171, "cost_usd": 0.99},
+    {"month": "2026-12", "sessions": 284, "user_messages": 862, "tool_calls": 19855, "cost_usd": 5.06}
+  ],
+  "session_shape": {
+    "zero_user_messages": 12,
+    "one_user_message": 301,
+    "ten_or_more_user_messages": 30,
+    "median_user_message_chars": 68,
+    "short_messages_le_350_chars": 1052,
+    "long_messages_gt_350_chars": 460,
+    "sessions_with_tools": 340,
+    "sessions_over_100_tool_calls": 80,
+    "sessions_over_200_tool_calls": 30,
+    "top_50_sessions_share_of_tool_calls_pct": 50.4,
+    "median_active_minutes": 4.6,
+    "sessions_over_60_minutes": 65
+  },
+  "tools": [
+    {"name": "shell", "count": 6920},
+    {"name": "read", "count": 5005},
+    {"name": "execute", "count": 3017},
+    {"name": "edit", "count": 2697},
+    {"name": "write", "count": 1250},
+    {"name": "bash", "count": 1066},
+    {"name": "grep", "count": 1049},
+    {"name": "patch", "count": 450},
+    {"name": "webfetch", "count": 432},
+    {"name": "glob", "count": 418},
+    {"name": "websearch", "count": 296},
+    {"name": "skill", "count": 123},
+    {"name": "subagent", "count": 98},
+    {"name": "todowrite", "count": 86},
+    {"name": "openchamber_render", "count": 76},
+    {"name": "openchamber_web", "count": 61},
+    {"name": "question", "count": 59},
+    {"name": "apply_patch", "count": 47},
+    {"name": "openchamber_report", "count": 39},
+    {"name": "playwright_browser_navigate", "count": 36},
+    {"name": "playwright_browser_take_screenshot", "count": 24}
+  ],
+  "models": [
+    {"model": "opencode-go/gpt-6-luna", "sessions": 67, "cost_usd": 3.75, "tool_calls": 2640},
+    {"model": "opencode-go/qwen3.5-plus", "sessions": 60, "cost_usd": 1.06, "tool_calls": 382},
+    {"model": "opencode/mimo-v2.6-flash-free", "sessions": 40, "cost_usd": 0.00, "tool_calls": 1095},
+    {"model": "sarvam/deepseekv4.1-flash-1017", "sessions": 36, "cost_usd": 3.54, "tool_calls": 4817},
+    {"model": "opencode/big-pickle", "sessions": 30, "cost_usd": 0.42, "tool_calls": 976},
+    {"model": "opencode-go/minimax-m3.1-flash", "sessions": 23, "cost_usd": 0.06, "tool_calls": 0},
+    {"model": "opencode-go/mimo-v2.6-flash", "sessions": 21, "cost_usd": 0.76, "tool_calls": 317},
+    {"model": "opencode/muse-ember-1.1-free", "sessions": 21, "cost_usd": 0.00, "tool_calls": 1616},
+    {"model": "nvidia/minimaxai/minimax-m3.1-flash", "sessions": 19, "cost_usd": 0.00, "tool_calls": 1026},
+    {"model": "opencode-go/gpt-5.6-luna", "sessions": 18, "cost_usd": 0.54, "tool_calls": 495},
+    {"model": "opencode/hy4-flash-free", "sessions": 16, "cost_usd": 0.11, "tool_calls": 1049},
+    {"model": "opencode/qwen3.6-plus-free", "sessions": 14, "cost_usd": 0.11, "tool_calls": 355},
+    {"model": "opencode-go/qwen3.6-plus", "sessions": 14, "cost_usd": 27.78, "tool_calls": 721},
+    {"model": "sarvam/sarvam-105b", "sessions": 14, "cost_usd": 0.11, "tool_calls": 273},
+    {"model": "opencode/deepseek-v4.1-flash-free", "sessions": 12, "cost_usd": 0.00, "tool_calls": 843},
+    {"model": "opencode-go/qwen3.8-flash", "sessions": 11, "cost_usd": 0.42, "tool_calls": 1957},
+    {"model": "opencode/nemotron-3.5-lightning-free", "sessions": 11, "cost_usd": 0.00, "tool_calls": 1074},
+    {"model": "opencode-go/mimo-v2.6-pro", "sessions": 9, "cost_usd": 0.00, "tool_calls": 224},
+    {"model": "opencode/nemotron-3.5-super-vl-free", "sessions": 9, "cost_usd": 0.00, "tool_calls": 139},
+    {"model": "nvidia/qwen/qwen4-35b-a3b", "sessions": 9, "cost_usd": 0.00, "tool_calls": 663}
+  ],
+  "cost_concentration": {
+    "qwen36_plus_cost_usd": 27.78,
+    "qwen36_plus_share_pct": 69.2,
+    "stars_pines_cost_usd": 28.81,
+    "stars_pines_share_pct": 71.7,
+    "top_5_sessions_cost_usd": 30.34,
+    "top_5_sessions_share_pct": 75.5,
+    "top_session_cost_usd": 20.90,
+    "top_session_title": "Stars & Pines repo baseline and P0-P2 plan (fork #1)"
+  },
+  "voice_short_message_hits": {
+    "go_continue": 126,
+    "faster_asap": 82,
+    "never_dont_stop": 117,
+    "why_what": 104,
+    "audit_review_check": 70,
+    "github": 73,
+    "tokens_context": 126,
+    "only_exactly": 55,
+    "finish_done": 46,
+    "push_deploy": 45,
+    "design_visual": 41,
+    "fix_change_remove": 37,
+    "again_still": 31,
+    "screenshot_playwright": 25,
+    "skills_mcp": 57,
+    "figma": 11,
+    "case_study": 5,
+    "no_em_dash": 1,
+    "structure_not_palette": 5,
+    "specific_visual": 3
+  },
+  "top_sessions_by_tools": [
+    {"tools": 432, "user_messages": 10, "date": "2026-12-20", "title": "Separate portfolio deployment"},
+    {"tools": 422, "user_messages": 14, "date": "2026-12-03", "title": "Saree Image Selection"},
+    {"tools": 417, "user_messages": 17, "date": "2026-12-20", "title": "helpdek"},
+    {"tools": 397, "user_messages": 10, "date": "2026-12-20", "title": "Personal design system"},
+    {"tools": 344, "user_messages": 29, "date": "2026-08-12", "title": "Stars & Pines repo baseline and P0-P2 plan (fork #1)"},
+    {"tools": 330, "user_messages": 4, "date": "2026-12-20", "title": "Portfolio Feedback Checklist"},
+    {"tools": 324, "user_messages": 24, "date": "2026-12-13", "title": "Pasted context"},
+    {"tools": 313, "user_messages": 1, "date": "2026-12-01", "title": "Local Business Marketplace"},
+    {"tools": 307, "user_messages": 1, "date": "2026-12-15", "title": "Implement Gate E Map"},
+    {"tools": 304, "user_messages": 3, "date": "2026-12-01", "title": "Marketplace lifecycle"}
+  ],
+  "top_sessions_by_user_messages": [
+    {"user_messages": 37, "tools": 157, "date": "2026-12-16", "title": "Gmail response filters"},
+    {"user_messages": 35, "tools": 276, "date": "2026-12-18", "title": "Clancy 1.9.7 PC setup check"},
+    {"user_messages": 29, "tools": 344, "date": "2026-08-12", "title": "Stars & Pines repo baseline and P0-P2 plan (fork #1)"},
+    {"user_messages": 26, "tools": 266, "date": "2026-12-04", "title": "Amen break inspired animation"},
+    {"user_messages": 24, "tools": 0, "date": "2026-11-10", "title": "Research and plan workflow iteration"},
+    {"user_messages": 24, "tools": 146, "date": "2026-12-04", "title": "Apon storefront build"},
+    {"user_messages": 24, "tools": 324, "date": "2026-12-13", "title": "Pasted context"},
+    {"user_messages": 21, "tools": 300, "date": "2026-12-16", "title": "Papa's UX feedback audit"},
+    {"user_messages": 21, "tools": 217, "date": "2026-12-17", "title": "One main consolidation"},
+    {"user_messages": 20, "tools": 83, "date": "2026-12-10", "title": "Swapnil Karki mindmap"}
+  ],
+  "project_clusters": [
+    {"cluster": "Commerce / Apon", "sessions": 119, "user_messages": 306, "tool_calls": 6355, "cost_usd": 1.89},
+    {"cluster": "Kasar research", "sessions": 69, "user_messages": 102, "tool_calls": 67, "cost_usd": 1.92},
+    {"cluster": "Portfolio / case studies", "sessions": 59, "user_messages": 181, "tool_calls": 6719, "cost_usd": 0.90},
+    {"cluster": "Job campaign", "sessions": 35, "user_messages": 99, "tool_calls": 1645, "cost_usd": 0.43},
+    {"cluster": "Music / FL Studio", "sessions": 25, "user_messages": 82, "tool_calls": 421, "cost_usd": 1.05},
+    {"cluster": "AI tooling / OpenCode", "sessions": 18, "user_messages": 64, "tool_calls": 479, "cost_usd": 0.21},
+    {"cluster": "Stars & Pines", "sessions": 18, "user_messages": 89, "tool_calls": 729, "cost_usd": 28.81},
+    {"cluster": "Gaming / PC setup", "sessions": 2, "user_messages": 10, "tool_calls": 134, "cost_usd": 0.02},
+    {"cluster": "Other / system", "sessions": 197, "user_messages": 579, "tool_calls": 6858, "cost_usd": 4.95}
+  ],
+  "visual_language": {
+    "archive_language": {
+      "version": "v0.5.1",
+      "colors": {
+        "graphite": "#131009",
+        "surface": "#221B12",
+        "mineral": "#E8E4D8",
+        "chalk": "#F2EEE2",
+        "signal": "#E4572E",
+        "structure": "#9C917C",
+        "text_secondary": "#4E4636",
+        "text_label": "#5C5443",
+        "rule_hairline": "#DBD4C2",
+        "rule_on_fill": "#CFC8B4",
+        "rule_hairline_dark": "#3E3423",
+        "dawn": "#EFE3D2",
+        "dusk": "#EADCCB"
+      },
+      "fonts": {
+        "display": "Space Grotesk",
+        "body": "IBM Plex Sans",
+        "mono": "IBM Plex Mono"
+      },
+      "tracking": {
+        "display": "-0.035em",
+        "headline": "-0.025em",
+        "label": "0.14em"
+      },
+      "type_scale": {
+        "hero": "clamp(52px, 8.2vw, 104px)",
+        "title": "clamp(40px, 5.6vw, 72px)",
+        "statement": "clamp(24px, 3.4vw, 40px)",
+        "panel": "clamp(30px, 3.2vw, 42px)",
+        "section": "clamp(30px, 3.4vw, 44px)"
+      },
+      "line_heights": {
+        "display": 0.98,
+        "heading": 1.04,
+        "body": 1.6
+      },
+      "spacing": [6, 12, 18, 26, 38, 56, 80, 112],
+      "shell_max": 1180,
+      "radius": 0,
+      "motion": {
+        "fast_ms": 120,
+        "base_ms": 180,
+        "enter_ms": 420,
+        "ambient_s": 63,
+        "ease_structural": "cubic-bezier(0.2, 0.6, 0.3, 1)",
+        "ease_sine": "cubic-bezier(0.45, 0.05, 0.55, 0.95)",
+        "ease_spring": "cubic-bezier(0.3, 1.4, 0.55, 1)",
+        "ease_fall": "cubic-bezier(0.55, 0.05, 0.95, 0.6)"
+      }
+    },
+    "ember_and_ink": {
+      "colors": {
+        "bg0": "#100f0d",
+        "bg1": "#161311",
+        "bg2": "#1c1917",
+        "bg3": "#26221e",
+        "ink": "#ebe7dd",
+        "ink2": "#a29c91",
+        "ink3": "#726d63",
+        "ink4": "#514c44",
+        "ember": "#e4572e",
+        "ember_hi": "#f07a44",
+        "sage": "#9caa8b",
+        "gold": "#d9a441",
+        "violet": "#a492c9"
+      },
+      "fonts": {
+        "display": "Instrument Serif",
+        "body": "Instrument Sans",
+        "mono": "JetBrains Mono"
+      },
+      "radius": 3,
+      "grain_opacity": 0.033
+    },
+    "apon": {
+      "colors": {
+        "ivory": "#FAF7F2",
+        "paper": "#F3EEE6",
+        "surface": "#FFFEFC",
+        "ink": "#1F1B18",
+        "muted": "#716A63",
+        "indigo": "#1B2350",
+        "sindoor": "#A8232F",
+        "sindoor_hover": "#891B25",
+        "gold": "#B08D57",
+        "silver": "#D9DDE7",
+        "line": "#D9D0C4"
+      },
+      "fonts": {
+        "display": "Cormorant Garamond",
+        "body": "Inter",
+        "bengali": "Noto Serif Bengali"
+      },
+      "grid_px": [48, 84],
+      "ambient_thread_s": 10
+    },
+    "archive_library": {
+      "colors": {
+        "ink": "#141210",
+        "paper": "#f3eee4",
+        "paper_2": "#ebe4d7",
+        "muted": "#716858",
+        "line": "#d5cbb9",
+        "accent": "#a04e24",
+        "accent_soft": "#f0dfd1",
+        "dark": "#1b1815",
+        "page": "#fbf7ec",
+        "wood_1": "#9c7d5f",
+        "wood_2": "#6e523a"
+      },
+      "fonts": {
+        "serif": "ui-serif, Georgia, Times New Roman, serif",
+        "mono": "ui-monospace, SFMono-Regular, Menlo, Cascadia Mono, monospace"
+      }
+    }
+  }
+}

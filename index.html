@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Working System / Swapnil S. Karki</title>
+<meta name="description" content="A case study over 542 sessions, 1,512 prompts and 23,407 tool calls. What Swapnil actually asks for, how the visual language works, and what an agent can do faster when it recognises both.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   THE WORKING SYSTEM
+   Archive Language v0.5.1 tokens. Warm ink, paper, ember signal.
+   Constructed, not decorated. Zero radius. Hairlines are the architecture.
+   ============================================================ */
+:root{
+  --graphite:#131009;
+  --surface:#221B12;
+  --mineral:#E8E4D8;
+  --chalk:#F2EEE2;
+  --signal:#E4572E;
+  --structure:#9C917C;
+  --text-secondary:#4E4636;
+  --text-label:#5C5443;
+  --rule-hairline:#DBD4C2;
+  --rule-on-fill:#CFC8B4;
+  --rule-hairline-dark:#3E3423;
+  --dawn:#EFE3D2;
+  --dusk:#EADCCB;
+  --font-display:"Space Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-body:"IBM Plex Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --tracking-display:-0.035em;
+  --tracking-headline:-0.025em;
+  --tracking-label:0.14em;
+  --text-hero:clamp(52px,8.2vw,104px);
+  --text-title:clamp(40px,5.6vw,72px);
+  --text-statement:clamp(24px,3.4vw,40px);
+  --text-panel:clamp(30px,3.2vw,42px);
+  --text-section:clamp(30px,3.4vw,44px);
+  --space-1:6px; --space-2:12px; --space-3:18px; --space-4:26px;
+  --space-5:38px; --space-6:56px; --space-7:80px; --space-8:112px;
+  --shell-max:1180px;
+  --shell-pad:clamp(20px,4.4vw,44px);
+  --gutter:clamp(22px,3.2vw,46px);
+  --radius:0px;
+  --motion-fast:120ms; --motion-base:180ms; --motion-enter:420ms; --motion-ambient:63s;
+  --ease-structural:cubic-bezier(0.2,0.6,0.3,1);
+  --ease-sine:cubic-bezier(0.45,0.05,0.55,0.95);
+  --ease-spring:cubic-bezier(0.3,1.4,0.55,1);
+  --ease-fall:cubic-bezier(0.55,0.05,0.95,0.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--structure) transparent}
+body{
+  margin:0;background:var(--chalk);color:var(--graphite);
+  font-family:var(--font-body);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:var(--signal);color:var(--graphite)}
+:focus-visible{outline:2px solid var(--graphite);outline-offset:3px}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img,svg{display:block;max-width:100%}
+.shell{width:min(calc(100% - 2 * var(--shell-pad)),var(--shell-max));margin-inline:auto}
+.mono{font-family:var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase}
+.signal{color:var(--signal)}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--signal);color:var(--graphite);padding:10px 16px;font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.skip:focus{top:12px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--rule-hairline);background:rgba(242,238,226,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.topbar__inner{min-height:58px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap;text-decoration:none}
+.brand__name{font-family:var(--font-display);font-size:17px;font-weight:600;letter-spacing:-.01em}
+.brand__slash{color:var(--signal);font-family:var(--font-display);font-size:17px}
+.brand__role{font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-label)}
+.tracker{margin-left:auto;font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-label);white-space:nowrap}
+.tracker b{color:var(--signal);font-weight:500}
+.topbar__meta{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-label);white-space:nowrap}
+@media(max-width:760px){.topbar__meta{display:none}.brand__role{display:none}.tracker{font-size:9px}}
+@media(max-width:420px){.tracker{display:none}.brand__slash{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(56px,8vw,104px) 0 0;border-bottom:1px solid var(--rule-hairline)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:end}
+.kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--signal);margin:0 0 18px}
+.hero h1{font-family:var(--font-display);font-size:var(--text-hero);line-height:.98;letter-spacing:var(--tracking-display);font-weight:600;margin:0 0 22px;max-width:11ch}
+.hero h1 .dot{color:var(--signal)}
+.hero__lede{font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:var(--text-secondary);max-width:58ch;margin:0 0 28px}
+.hero__meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--rule-hairline);border:1px solid var(--rule-hairline);margin:0 0 34px}
+.hero__meta div{background:var(--chalk);padding:14px 12px 12px}
+.hero__meta b{display:block;font-family:var(--font-display);font-size:clamp(22px,2.4vw,32px);line-height:1;letter-spacing:-.03em;font-weight:600;margin-bottom:6px}
+.hero__meta span{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-label);line-height:1.35}
+.hero__figure{border:1px solid var(--rule-hairline);background:var(--mineral);padding:18px 18px 14px;position:relative}
+.fig-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:16px}
+.fig-head .mono{font-size:9px;color:var(--text-label)}
+.fig-head b{font-family:var(--font-display);font-size:14px;font-weight:600;letter-spacing:-.01em}
+.bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:190px;border-bottom:1px solid var(--structure);padding-bottom:0}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;gap:6px}
+.bar__fill{background:var(--graphite);width:100%;height:calc(var(--v) * 1%);min-height:3px;transition:height 600ms var(--ease-structural)}
+.bar--signal .bar__fill{background:var(--signal)}
+.bar__val{font-family:var(--font-mono);font-size:9px;letter-spacing:.04em;color:var(--text-label);text-align:center}
+.bar__label{font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-label);text-align:center;padding-top:8px}
+.fig-note{font-size:12px;line-height:1.5;color:var(--text-secondary);margin:12px 0 0;max-width:52ch}
+.horizon{width:100%;height:74px;margin-top:18px;color:var(--structure);opacity:.7;overflow:visible}
+.horizon .blades{transform-box:fill-box;transform-origin:center;animation:mill 63s linear infinite}
+.horizon .dog{animation:trot 49s linear infinite}
+.horizon .signal-dot{animation:pulse 4.2s var(--ease-sine) infinite}
+@keyframes mill{to{transform:rotate(360deg)}}
+@keyframes trot{0%{transform:translateX(-70px)}100%{transform:translateX(1240px)}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media(max-width:900px){.hero__grid{grid-template-columns:1fr}.hero h1{max-width:12ch}.hero__meta{grid-template-columns:repeat(3,minmax(0,1fr))}.hero__figure{max-width:620px}}
+@media(max-width:560px){.hero__meta{grid-template-columns:repeat(2,minmax(0,1fr))}.hero__meta div:last-child{grid-column:span 2}.bars{height:150px;gap:5px}.bar__val{font-size:8px}.bar__label{font-size:8px}.horizon{height:56px}}
+
+/* sections */
+.section{padding-block:clamp(64px,8vw,120px);border-bottom:1px solid var(--rule-hairline)}
+.section__head{display:grid;grid-template-columns:110px minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-bottom:clamp(28px,4vw,48px)}
+.section__no{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--signal);padding-top:8px}
+.section__title{font-family:var(--font-display);font-size:var(--text-section);line-height:1.04;letter-spacing:var(--tracking-headline);font-weight:600;margin:0;max-width:18ch}
+.section__lede{font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:var(--text-secondary);max-width:68ch;margin:14px 0 0}
+@media(max-width:700px){.section__head{grid-template-columns:1fr;gap:8px}.section__no{padding-top:0}.section__title{max-width:16ch}}
+
+.grid-2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(26px,4vw,56px);align-items:start}
+.grid-2 > *{min-width:0}
+.grid-2--wide{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+@media(max-width:820px){.grid-2,.grid-2--wide{grid-template-columns:1fr}}
+.prose p{font-size:15.5px;line-height:1.75;color:var(--text-secondary);margin:0 0 1.05em;max-width:68ch;overflow-wrap:anywhere}
+.prose p:last-child{margin-bottom:0}
+.prose strong{color:var(--graphite);font-weight:600}
+code{font-family:var(--font-mono);font-size:.88em;letter-spacing:0;overflow-wrap:anywhere;word-break:break-word}
+.callout{border-left:2px solid var(--signal);padding:2px 0 2px 18px;margin:0 0 22px;font-family:var(--font-display);font-size:clamp(20px,2vw,26px);line-height:1.25;letter-spacing:-.02em;color:var(--graphite);max-width:30ch}
+.callout--wide{max-width:44ch}
+.note{font-size:13px;line-height:1.65;color:var(--text-label);border-left:1px solid var(--rule-hairline);padding-left:14px;max-width:62ch}
+.quote{font-family:var(--font-display);font-size:clamp(22px,2.4vw,32px);line-height:1.18;letter-spacing:-.025em;margin:0 0 18px;max-width:24ch}
+.quote small{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-label);margin-top:14px;line-height:1.5}
+
+/* stats */
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule-hairline);border:1px solid var(--rule-hairline);margin:0 0 28px}
+.stat{background:var(--chalk);padding:18px 16px 16px}
+.stat b{display:block;font-family:var(--font-display);font-size:clamp(28px,3vw,40px);line-height:1;letter-spacing:-.035em;font-weight:600;margin-bottom:8px}
+.stat span{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-label);line-height:1.4}
+.stat--signal b{color:var(--signal)}
+@media(max-width:820px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.stat-grid{grid-template-columns:1fr}}
+
+/* tables */
+.table-wrap{overflow-x:auto;max-width:100%;border-top:1px solid var(--graphite);margin:0 0 26px;scrollbar-color:var(--structure) transparent}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-label);font-weight:500;text-align:left;padding:12px 10px;border-bottom:1px solid var(--rule-hairline);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--rule-hairline);font-size:13.5px;line-height:1.5;vertical-align:top;color:var(--text-secondary)}
+td:first-child{color:var(--graphite);font-weight:500}
+td.num,th.num{text-align:right;font-family:var(--font-mono);font-size:11px;letter-spacing:.02em;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.table-note{font-size:12px;color:var(--text-label);margin:-14px 0 26px;max-width:68ch}
+
+/* bar list */
+.bar-list{display:grid;gap:9px;margin:0 0 26px}
+.bar-row{display:grid;grid-template-columns:118px minmax(0,1fr) 58px;gap:12px;align-items:center}
+.bar-row__name{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row__track{height:8px;background:var(--mineral);position:relative;overflow:hidden}
+.bar-row__fill{height:100%;background:var(--graphite);width:calc(var(--v) * 1%)}
+.bar-row--signal .bar-row__fill{background:var(--signal)}
+.bar-row__val{font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;color:var(--text-label);text-align:right}
+@media(max-width:520px){.bar-row{grid-template-columns:92px minmax(0,1fr) 48px;gap:8px}.bar-row__name{font-size:9px}}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px}
+.chip{display:inline-flex;align-items:baseline;gap:7px;border:1px solid var(--rule-hairline);background:var(--chalk);padding:6px 9px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);line-height:1.2}
+.chip b{color:var(--signal);font-weight:600;font-size:11px;letter-spacing:.02em}
+
+/* friction rows */
+.friction{display:grid;gap:0;border-top:1px solid var(--graphite);margin:0 0 26px}
+.friction__row{display:grid;grid-template-columns:1.05fr .42fr 1.35fr 1.45fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule-hairline);align-items:start}
+.friction__row--head{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-label);padding:11px 0}
+.friction__row b{font-family:var(--font-display);font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.friction__row span{font-size:13px;line-height:1.55;color:var(--text-secondary)}
+.friction__row .hit{font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;color:var(--signal);white-space:nowrap}
+.friction__row em{font-style:normal;color:var(--graphite)}
+@media(max-width:900px){.friction__row{grid-template-columns:1fr 1fr;gap:8px 16px}.friction__row--head{display:none}.friction__row b{grid-column:1/-1}.friction__row .hit{grid-column:1/-1}.friction__row span{grid-column:1/-1}.friction__row span::before{content:attr(data-label);display:block;font-family:var(--font-mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-label);margin-bottom:3px}}
+
+/* visual language */
+.token-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule-hairline);border:1px solid var(--rule-hairline);margin:0 0 26px}
+.swatch{background:var(--chalk);padding:10px}
+.swatch__color{height:44px;border:1px solid rgba(19,16,9,.12);margin-bottom:9px}
+.swatch b{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;margin-bottom:3px}
+.swatch span{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:.04em;color:var(--text-label)}
+@media(max-width:760px){.token-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.specimen{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--rule-hairline);border:1px solid var(--rule-hairline);margin:0 0 26px}
+.spec{background:var(--chalk);padding:16px 14px 14px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.spec--signal{border-top:3px solid var(--signal);padding-top:14px}
+.spec__no{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;color:var(--signal);margin-bottom:18px}
+.spec__cat{font-family:var(--font-mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-label);margin-bottom:6px}
+.spec h3{font-family:var(--font-display);font-size:clamp(20px,2vw,28px);line-height:1;letter-spacing:-.03em;font-weight:600;margin:0 0 10px}
+.spec p{font-size:12px;line-height:1.5;color:var(--text-secondary);margin:0 0 16px}
+.spec__coord{font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-label);border-top:1px solid var(--rule-hairline);padding-top:9px}
+@media(max-width:900px){.specimen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.specimen{grid-template-columns:1fr}.spec{min-height:150px}}
+
+.do-dont{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule-hairline);border:1px solid var(--rule-hairline);margin:0 0 26px}
+.do-dont__col{background:var(--chalk);padding:20px 18px}
+.do-dont__col h3{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px;font-weight:500}
+.do-dont__col--do h3{color:var(--signal)}
+.do-dont__col--dont h3{color:var(--text-label)}
+.do-dont ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.do-dont li{position:relative;padding-left:18px;font-size:13px;line-height:1.55;color:var(--text-secondary)}
+.do-dont li::before{position:absolute;left:0;top:0;font-family:var(--font-mono);font-size:11px;font-weight:600}
+.do-dont__col--do li::before{content:"+";color:var(--signal)}
+.do-dont__col--dont li::before{content:"x";color:var(--text-label)}
+@media(max-width:700px){.do-dont{grid-template-columns:1fr}}
+
+/* opportunities */
+.opps{display:grid;grid-template-columns:1fr 1fr;gap:0 1px;background:var(--rule-hairline);border-top:1px solid var(--graphite);border-bottom:1px solid var(--rule-hairline)}
+.opp{background:var(--chalk);padding:22px 20px 24px;display:flex;flex-direction:column;gap:10px}
+.opp__top{display:flex;align-items:baseline;gap:12px}
+.opp__no{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--signal);white-space:nowrap}
+.opp h3{font-family:var(--font-display);font-size:clamp(20px,2vw,26px);line-height:1.05;letter-spacing:-.025em;font-weight:600;margin:0}
+.opp__signal{font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-label);line-height:1.5}
+.opp__signal b{color:var(--graphite);font-weight:500}
+.opp p{font-size:13px;line-height:1.6;color:var(--text-secondary);margin:0}
+.opp p b{color:var(--graphite);font-weight:600}
+.opp__example{font-size:12px;line-height:1.55;color:var(--text-label);border-top:1px solid var(--rule-hairline);padding-top:10px;margin-top:auto}
+.opp__example b{font-family:var(--font-mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);display:block;margin-bottom:4px;font-weight:500}
+@media(max-width:820px){.opps{grid-template-columns:1fr}}
+
+/* blueprint */
+.blueprint{display:grid;gap:0;border-top:1px solid var(--graphite);margin:0 0 26px}
+.file{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--rule-hairline);align-items:baseline}
+.file code{font-family:var(--font-mono);font-size:11px;letter-spacing:.02em;color:var(--signal);word-break:break-word}
+.file p{font-size:13px;line-height:1.55;color:var(--text-secondary);margin:0}
+@media(max-width:640px){.file{grid-template-columns:1fr;gap:4px}}
+
+/* footer */
+.footer{background:var(--graphite);color:var(--chalk);padding:clamp(44px,6vw,72px) 0 34px}
+.footer__grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:start}
+.footer h2{font-family:var(--font-display);font-size:clamp(28px,3.4vw,44px);line-height:1.04;letter-spacing:-.025em;font-weight:600;margin:0 0 14px;max-width:16ch}
+.footer p{font-size:13.5px;line-height:1.65;color:var(--mineral);max-width:56ch;margin:0 0 12px}
+.footer .mono{font-size:9px;color:var(--structure)}
+.footer a{color:var(--chalk);text-decoration:none;border-bottom:1px solid var(--rule-hairline-dark);padding-bottom:2px;transition:color 160ms ease,border-color 160ms ease}
+.footer a:hover{color:var(--signal);border-color:var(--signal)}
+.footer__links{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.footer__links a{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.footer__bottom{margin-top:38px;padding-top:16px;border-top:1px solid var(--rule-hairline-dark);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--structure)}
+@media(max-width:760px){.footer__grid{grid-template-columns:1fr}}
+
+/* reveal: content is visible by default; the class only adds the entrance */
+[data-reveal]{opacity:1;transform:none}
+[data-reveal].is-in{animation:reveal 600ms var(--ease-structural) both}
+@keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  [data-reveal]{opacity:1;transform:none}
+  .horizon .blades,.horizon .dog,.horizon .signal-dot{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="shell topbar__inner">
+    <a class="brand" href="#top" aria-label="The Working System, back to top">
+      <span class="brand__name">Swapnil S. Karki</span>
+      <span class="brand__slash">/</span>
+      <span class="brand__role">The Archive Library</span>
+    </a>
+    <span class="tracker" id="tracker"><b>S.00</b> / THE WORKING SYSTEM</span>
+    <span class="topbar__meta">Volume 21 / Working Method</span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top" data-section="S.00 / THE WORKING SYSTEM">
+    <div class="shell">
+      <div class="hero__grid">
+        <div>
+          <p class="kicker">The Archive Library / Volume 21 / Working Method</p>
+          <h1>The Working System<span class="dot">.</span></h1>
+          <p class="hero__lede">542 sessions. 1,512 prompts. 23,407 tool calls. One visual language. This is what the archive says about how Swapnil works, what he actually means when he says <em>only</em>, <em>faster</em>, <em>go</em> and <em>make it look like this</em>, and what an agent can do before the first edit.</p>
+          <div class="hero__meta" aria-label="Archive totals">
+            <div><b>542</b><span>sessions</span></div>
+            <div><b>1,512</b><span>user prompts</span></div>
+            <div><b>23,407</b><span>tool calls</span></div>
+            <div><b>$40.17</b><span>recorded spend</span></div>
+            <div><b>7</b><span>months, May to Dec 2026</span></div>
+          </div>
+        </div>
+        <figure class="hero__figure" aria-label="Sessions by month">
+          <div class="fig-head">
+            <b>FIG. 01 / Sessions by month</b>
+            <span class="mono">May 12 to Dec 20, 2026</span>
+          </div>
+          <div class="bars" role="img" aria-label="Bar chart: May 76 sessions, July 3, August 50, October 17, November 112, December 284.">
+            <div class="bar" style="--v:26.8"><span class="bar__val">76</span><div class="bar__fill"></div><span class="bar__label">May</span></div>
+            <div class="bar" style="--v:1.1"><span class="bar__val">3</span><div class="bar__fill"></div><span class="bar__label">Jul</span></div>
+            <div class="bar" style="--v:17.6"><span class="bar__val">50</span><div class="bar__fill"></div><span class="bar__label">Aug</span></div>
+            <div class="bar" style="--v:6.0"><span class="bar__val">17</span><div class="bar__fill"></div><span class="bar__label">Oct</span></div>
+            <div class="bar" style="--v:39.4"><span class="bar__val">112</span><div class="bar__fill"></div><span class="bar__label">Nov</span></div>
+            <div class="bar bar--signal" style="--v:100"><span class="bar__val">284</span><div class="bar__fill"></div><span class="bar__label">Dec</span></div>
+          </div>
+          <figcaption class="fig-note">December is 52.4% of sessions, 57.0% of prompts and 84.8% of tool calls, on 12.6% of recorded spend. The centre of gravity moved to tool-heavy design work on free or cheap models.</figcaption>
+          <svg class="horizon" viewBox="0 0 1180 74" aria-hidden="true" focusable="false">
+            <line x1="0" y1="62" x2="1180" y2="62" stroke="currentColor" stroke-width="1"/>
+            <g transform="translate(1010 62)">
+              <line x1="0" y1="0" x2="0" y2="-42" stroke="currentColor" stroke-width="1.5"/>
+              <g class="blades" transform="translate(0 -42)">
+                <line x1="0" y1="0" x2="0" y2="-24" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="0" y1="0" x2="21" y2="12" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="0" y1="0" x2="-21" y2="12" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="0" y1="0" x2="0" y2="24" stroke="currentColor" stroke-width="1.5"/>
+              </g>
+            </g>
+            <g transform="translate(760 62)">
+              <line x1="0" y1="0" x2="0" y2="-18" stroke="currentColor" stroke-width="1"/>
+              <line x1="-10" y1="-18" x2="10" y2="-18" stroke="currentColor" stroke-width="1"/>
+              <line x1="-7" y1="-18" x2="-7" y2="-28" stroke="currentColor" stroke-width="1"/>
+              <line x1="7" y1="-18" x2="7" y2="-28" stroke="currentColor" stroke-width="1"/>
+              <line x1="-7" y1="-28" x2="7" y2="-28" stroke="currentColor" stroke-width="1"/>
+            </g>
+            <g class="dog" transform="translate(0 62)">
+              <line x1="0" y1="-8" x2="14" y2="-8" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="14" y1="-8" x2="18" y2="-13" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="18" y1="-13" x2="22" y2="-8" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="2" y1="-8" x2="0" y2="0" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="11" y1="-8" x2="13" y2="0" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="0" y1="-8" x2="-6" y2="-12" stroke="currentColor" stroke-width="1.5"/>
+            </g>
+            <circle class="signal-dot" cx="560" cy="62" r="3" fill="var(--signal)"/>
+          </svg>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 PROBLEM -->
+  <section class="section" id="problem" data-section="S.01 / THE PROBLEM">
+    <div class="shell">
+      <div class="section__head" data-reveal>
+        <div class="section__no">S.01</div>
+        <div>
+          <h2 class="section__title">The archive is large enough to hide the pattern.</h2>
+          <p class="section__lede">The work is not a set of projects. It is a repeatable operating system: brief, build, verify, deploy, handoff. The system is already visible in 542 sessions. It has just never been written down in one place.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="prose" data-reveal>
+          <p>Across seven months there are <strong>542 sessions</strong>. 12 have no user message. 301 have exactly one. 30 have ten or more. 340 use tools. 80 use more than 100 tool calls. 30 use more than 200. The top 50 sessions, 9.2% of the archive, carry <strong>50.4% of all tool calls</strong>.</p>
+          <p>Most sessions are not long conversations. They are one-shot instructions, often with a pasted brief, a file, a screenshot or a URL. The long sessions are where the real building happens: the FinalPortfolio gates, the Apon storefront, the Stars &amp; Pines audit, the Kasar research swarm, the job campaign, the helpdesk design system, the GamingPortfolio consoles.</p>
+          <p>The cost is not only $40.17. It is the repeated explanation. Every new session starts from zero unless the system is written down: the same visual rules, the same model corrections, the same deploy cache issue, the same <em>only</em> and <em>don't</em> constraints.</p>
+        </div>
+        <div data-reveal>
+          <p class="quote">"also review all my chats and find faster things"<small>2026-11-30 / MCP and plugins</small></p>
+          <p class="note">The current request is the same ask, one level deeper. The answer is not a longer list of tools. It is a working system that recognises your intent and your visual language before the first edit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 THINKING -->
+  <section class="section" id="thinking" data-section="S.02 / THE THINKING">
+    <div class="shell">
+      <div class="section__head" data-reveal>
+        <div class="section__no">S.02</div>
+        <div>
+          <h2 class="section__title">Three principles run through the archive.</h2>
+          <p class="section__lede">They are design principles and working principles at the same time. That is why the visual language is so specific: it is the same system applied to information, interface and process.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div data-reveal>
+          <p class="callout callout--wide">"One archive with four interfaces. The content stays connected. The perspective changes."</p>
+          <p class="note">Personal design system brief, 2026-12-20. It later becomes five interfaces: Work, Universe, Map, RPG, Terminal. The same data feeds every view. The same rule applies to the working system: one source of truth for projects, tokens, rules, evidence and links. Do not duplicate the content to fit a view. Change the view.</p>
+        </div>
+        <div class="prose" data-reveal>
+          <p><strong>Structure, not palette.</strong> A redesign changes composition, hierarchy, reading order and interaction. A new colour scheme alone is a failed redesign. Your own correction on 2026-12-11: <em>"they are still the same thing only visually different in the sense of a filter"</em>.</p>
+          <p><strong>Evidence over memory.</strong> No status without an artefact. Screenshots are evidence. Commit subjects are evidence. A clicked button is not. This is why the Archive Library case studies use four fields: problem, thinking, evidence, what it should be. The evidence field is built from real commit subjects, not invented process.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 EVIDENCE -->
+  <section class="section" id="evidence" data-section="S.03 / THE EVIDENCE">
+    <div class="shell">
+      <div class="section__head" data-reveal>
+        <div class="section__no">S.03</div>
+        <div>
+          <h2 class="section__title">What the archive actually records.</h2>
+          <p class="section__lede">Counts from the live OpenCode database and the 2026-12-07 backup, deduplicated. Short messages are 350 characters or fewer. Long messages are pasted briefs and context.</p>
+        </div>
+      </div>
+
+      <div class="stat-grid" data-reveal>
+        <div class="stat"><b>542</b><span>sessions</span></div>
+        <div class="stat"><b>1,512</b><span>user messages</span></div>
+        <div class="stat"><b>22,287</b><span>assistant messages</span></div>
+        <div class="stat stat--signal"><b>23,407</b><span>tool calls</span></div>
+        <div class="stat"><b>58</b><span>compactions, 34 sessions</span></div>
+        <div class="stat"><b>150</b><span>model switches</span></div>
+        <div class="stat"><b>92</b><span>agent switches</span></div>
+        <div class="stat"><b>$40.17</b><span>recorded spend</span></div>
+      </div>
+
+      <div class="grid-2 grid-2--wide">
+        <div data-reveal>
+          <h3 class="mono" style="font-size:10px;color:var(--text-label);margin:0 0 14px">3.1 / The shape of the archive</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Month</th><th class="num">Sessions</th><th class="num">Prompts</th><th class="num">Tool calls</th><th class="num">Cost</th></tr></thead>
+              <tbody>
+                <tr><td>2026-05</td><td class="num">76</td><td class="num">248</td><td class="num">984</td><td class="num">$1.23</td></tr>
+                <tr><td>2026-07</td><td class="num">3</td><td class="num">19</td><td class="num">137</td><td class="num">$2.50</td></tr>
+                <tr><td>2026-08</td><td class="num">50</td><td class="num">145</td><td class="num">1,138</td><td class="num">$26.04</td></tr>
+                <tr><td>2026-10</td><td class="num">17</td><td class="num">39</td><td class="num">122</td><td class="num">$4.35</td></tr>
+                <tr><td>2026-11</td><td class="num">112</td><td class="num">199</td><td class="num">1,171</td><td class="num">$0.99</td></tr>
+                <tr><td>2026-12</td><td class="num">284</td><td class="num">862</td><td class="num">19,855</td><td class="num">$5.06</td></tr>
+                <tr><td><strong>Total</strong></td><td class="num"><strong>542</strong></td><td class="num"><strong>1,512</strong></td><td class="num"><strong>23,407</strong></td><td class="num"><strong>$40.17</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">The last four days, 2026-12-16 11:18 to 2026-12-20, added 57 sessions, 314 prompts and 8,021 tool calls, 34.3% of all tool calls in the archive.</p>
+        </div>
+        <div data-reveal>
+          <h3 class="mono" style="font-size:10px;color:var(--text-label);margin:0 0 14px">3.2 / Two modes</h3>
+          <div class="chips">
+            <span class="chip"><b>301</b> one-prompt sessions</span>
+            <span class="chip"><b>30</b> sessions with 10+ prompts</span>
+            <span class="chip"><b>68</b> median prompt chars</span>
+            <span class="chip"><b>1,052</b> short messages</span>
+            <span class="chip"><b>460</b> long briefs</span>
+            <span class="chip"><b>340</b> sessions with tools</span>
+            <span class="chip"><b>80</b> sessions over 100 tool calls</span>
+            <span class="chip"><b>30</b> sessions over 200 tool calls</span>
+            <span class="chip"><b>50.4%</b> of tool calls in top 50 sessions</span>
+            <span class="chip"><b>4.6m</b> median active session</span>
+            <span class="chip"><b>65</b> sessions over 60 minutes</span>
+          </div>
+          <p class="note">The one-shot mode is real: a single prompt with a file, a URL or a pasted brief is often enough. The long mode is also real: the top sessions by tool calls are almost all design, audit or verification builds.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:clamp(34px,5vw,56px)">
+        <div data-reveal>
+          <h3 class="mono" style="font-size:10px;color:var(--text-label);margin:0 0 14px">3.3 / The tool stack</h3>
+          <div class="bar-list">
+            <div class="bar-row bar-row--signal"><span class="bar-row__name">shell</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:100"></div></div><span class="bar-row__val">6,920</span></div>
+            <div class="bar-row"><span class="bar-row__name">read</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:72.3"></div></div><span class="bar-row__val">5,005</span></div>
+            <div class="bar-row"><span class="bar-row__name">execute</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:43.6"></div></div><span class="bar-row__val">3,017</span></div>
+            <div class="bar-row"><span class="bar-row__name">edit</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:39.0"></div></div><span class="bar-row__val">2,697</span></div>
+            <div class="bar-row"><span class="bar-row__name">write</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:18.1"></div></div><span class="bar-row__val">1,250</span></div>
+            <div class="bar-row"><span class="bar-row__name">bash</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:15.4"></div></div><span class="bar-row__val">1,066</span></div>
+            <div class="bar-row"><span class="bar-row__name">grep</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:15.2"></div></div><span class="bar-row__val">1,049</span></div>
+            <div class="bar-row"><span class="bar-row__name">patch</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:6.5"></div></div><span class="bar-row__val">450</span></div>
+            <div class="bar-row"><span class="bar-row__name">webfetch</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:6.2"></div></div><span class="bar-row__val">432</span></div>
+            <div class="bar-row"><span class="bar-row__name">glob</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:6.0"></div></div><span class="bar-row__val">418</span></div>
+            <div class="bar-row"><span class="bar-row__name">websearch</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:4.3"></div></div><span class="bar-row__val">296</span></div>
+            <div class="bar-row"><span class="bar-row__name">skill</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:1.8"></div></div><span class="bar-row__val">123</span></div>
+            <div class="bar-row"><span class="bar-row__name">subagent</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:1.4"></div></div><span class="bar-row__val">98</span></div>
+            <div class="bar-row"><span class="bar-row__name">playwright nav</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:0.5"></div></div><span class="bar-row__val">36</span></div>
+            <div class="bar-row"><span class="bar-row__name">playwright shot</span><div class="bar-row__track"><div class="bar-row__fill" style="--v:0.35"></div></div><span class="bar-row__val">24</span></div>
+          </div>
+          <p class="note">The work is read-heavy and edit-heavy. Browser verification is present, but it is spread across many one-off Playwright calls and scripts. 136 sessions mention screenshots, Playwright, browser, Brave or Chrome. That is a reusable harness waiting to be written once.</p>
+        </div>
+        <div data-reveal>
+          <h3 class="mono" style="font-size:10px;color:var(--text-label);margin:0 0 14px">3.4 / The model economy</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Model</th><th class="num">Sessions</th><th class="num">Cost</th><th class="num">Tools</th></tr></thead>
+              <tbody>
+                <tr><td>opencode-go/gpt-6-luna</td><td class="num">67</td><td class="num">$3.75</td><td class="num">2,640</td></tr>
+                <tr><td>opencode-go/qwen3.5-plus</td><td class="num">60</td><td class="num">$1.06</td><td class="num">382</td></tr>
+                <tr><td>opencode/mimo-v2.6-flash-free</td><td class="num">40</td><td class="num">$0.00</td><td class="num">1,095</td></tr>
+                <tr><td>sarvam/deepseekv4.1-flash-1017</td><td class="num">36</td><td class="num">$3.54</td><td class="num">4,817</td></tr>
+                <tr><td>opencode/big-pickle</td><td class="num">30</td><td class="num">$0.42</td><td class="num">976</td></tr>
+                <tr><td>opencode-go/minimax-m3.1-flash</td><td class="num">23</td><td class="num">$0.06</td><td class="num">0</td></tr>
+                <tr><td>opencode-go/mimo-v2.6-flash</td><td class="num">21</td><td class="num">$0.76</td><td class="num">317</td></tr>
+                <tr><td>opencode/muse-ember-1.1-free</td><td class="num">21</td><td class="num">$0.00</td><td class="num">1,616</td></tr>
+                <tr><td>nvidia/minimaxai/minimax-m3.1-flash</td><td class="num">19</td><td class="num">$0.00</td><td class="num">1,026</td></tr>
+                <tr><td>opencode-go/gpt-5.6-luna</td><td class="num">18</td><td class="num">$0.54</td><td class="num">495</td></tr>
+                <tr><td>opencode/hy4-flash-free</td><td class="num">16</td><td class="num">$0.11</td><td class="num">1,049</td></tr>
+                <tr><td>opencode/qwen3.6-plus-free</td><td class="num">14</td><td class="num">$0.11</td><td class="num">355</td></tr>
+                <tr><td><strong>opencode-go/qwen3.6-plus</strong></td><td class="num"><strong>14</strong></td><td class="num"><strong>$27.78</strong></td><td class="num"><strong>721</strong></td></tr>
+                <tr><td>sarvam/sarvam-105b</td><td class="num">14</td><td class="num">$0.11</td><td class="num">273</td></tr>
+                <tr><td>opencode/deepseek-v4.1-flash-free</td><td class="num">12</td><td class="num">$0.00</td><td class="num">843</td></tr>
+                <tr><td>opencode-go/qwen3.8-flash</td><td class="num">11</td><td class="num">$0.42</td><td class="num">1,957</td></tr>
+                <tr><td>opencode/nemotron-3.5-lightning-free</td><td class="num">11</td><td class="num">$0.00</td><td class="num">1,074</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Cost is concentrated, not spread. <strong>opencode-go/qwen3.6-plus</strong> used 14 sessions and $27.78, 69.2% of all recorded spend. Stars &amp; Pines used 18 sessions and $28.81, 71.7%. The top five sessions cost $30.34, 75.5%. One session cost $20.90.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:clamp(34px,5vw,56px)">
+        <div data-reveal>
+          <h3 class="mono" style="font-size:10px;color:var(--text-label);margin:0 0 14px">3.5 / The voice</h3>
+          <div class="chips">
+            <span class="chip"><b>126</b> go / continue</span>
+            <span class="chip"><b>126</b> tokens / context / model</span>
+            <span class="chip"><b>117</b> never / don't / stop</span>
+            <span class="chip"><b>104</b> why / what</span>
+            <span class="chip"><b>82</b> faster / asap / now</span>
+            <span class="chip"><b>73</b> github / git / repo</span>
+            <span class="chip"><b>70</b> audit / review / check</span>
+            <span class="chip"><b>57</b> skills / mcp / agent</span>
+            <span class="chip"><b>55</b> only / exactly</span>
+            <span class="chip"><b>46</b> finish / done</span>
+            <span class="chip"><b>45</b> push / deploy</span>
+            <span class="chip"><b>41</b> design / visual</span>
+            <span class="chip"><b>37</b> fix / change / remove</span>
+            <span class="chip"><b>31</b> again / still</span>
+            <span class="chip"><b>25</b> screenshot / playwright</span>
+            <span class="chip"><b>11</b> figma</span>
+            <span class="chip"><b>5</b> case study</span>
+            <span class="chip"><b>5</b> structure not palette</span>
+            <span class="chip"><b>3</b> specific visual</span>
+            <span class="chip"><b>1</b> no em dash</span>
+          </div>
+          <p class="note">The voice is compressed. It is not vague. <em>only</em> is a scope contract. <em>never</em> is a hard constraint. <em>faster</em> means stop narrating and act. <em>why</em> means find the root cause. <em>again</em> and <em>still</em> mean the previous fix did not hold. <em>go</em> means the direction is approved.</p>
+        </div>
+        <div data-reveal>
+          <h3 class="mono" style="font-size:10px;color:var(--text-label);margin:0 0 14px">3.6 / The loop</h3>
+          <div class="blueprint">
+            <div class="file"><code>01 / BRIEF</code><p>A locked brief, a pasted context file, a screenshot, a URL or a one-line instruction.</p></div>
+            <div class="file"><code>02 / BUILD</code><p>Read the repo, load the skill, write the smallest change, keep the existing content and routes.</p></div>
+            <div class="file"><code>03 / VERIFY</code><p>Run the build, open the browser, take screenshots at desktop and mobile, check console errors, overflow, keyboard, reduced motion and live URLs.</p></div>
+            <div class="file"><code>04 / DEPLOY</code><p>Commit, push, wait for Pages or Vercel, fetch the live URL, screenshot the deployed build.</p></div>
+            <div class="file"><code>05 / HANDOFF</code><p>Write STATE, ARCHITECTURE, DECISIONS, VERIFIED, BLOCKERS, SAVEPOINT, CHEAPEST_NEXT_ACTION. Or write a handoff pack for another agent.</p></div>
+          </div>
+          <p class="note">58 compactions across 34 sessions. 150 model switches and 92 agent switches. The Hermes handoff pack: 499 files, 7.5 MB, 473 sessions as of 2026-12-16. Gate B through Gate F locked briefs for FinalPortfolio, each with a verification script, screenshots at 1440 and 390, and a report.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:clamp(34px,5vw,56px)" data-reveal>
+        <h3 class="mono" style="font-size:10px;color:var(--text-label);margin:0 0 14px">3.7 / The friction</h3>
+        <div class="friction">
+          <div class="friction__row friction__row--head"><span>Pattern</span><span>Short hits</span><span>What you say</span><span>What to do first</span></div>
+          <div class="friction__row"><b>Scope containment</b><span class="hit">55 only / exactly</span><span data-label="What you say">"Use orange only but keep the rest of the theme same." "Remove ALL EXTRA INFO, name and price only." "There should ONLY BE text and a symbol."</span><span data-label="What to do first">Restate the constraint, list what stays untouched, diff only the named surface.</span></div>
+          <div class="friction__row"><b>Anti-AI-slop</b><span class="hit">41 design / visual</span><span data-label="What you say">"All elements look AI except functionality." "Not this cheap replica." "Make it look like a vinyl player."</span><span data-label="What to do first">Load the visual language, find a real reference, build a specimen, compare screenshots.</span></div>
+          <div class="friction__row"><b>Structure not palette</b><span class="hit">5 short, 176 all</span><span data-label="What you say">"They are still the same thing, only visually different in the sense of a filter."</span><span data-label="What to do first">Write the structural change in one sentence before editing. Reject palette-only diffs.</span></div>
+          <div class="friction__row"><b>Repeated bugs</b><span class="hit">31 again / still</span><span data-label="What you say">"The windmill keeps disappearing and reappearing." "Deploy changes, the site still is green." "Fig 02 still hitting it."</span><span data-label="What to do first">Reproduce live, find the root cause, fix, screenshot, then report.</span></div>
+          <div class="friction__row"><b>Model routing</b><span class="hit">126 tokens / context</span><span data-label="What you say">"Use NVIDIA for grunt work." "Subagent should always be Sarvam." "Never GLM 5.3 Flash."</span><span data-label="What to do first">Route by task before the first call. Warn on paid models. Track spend.</span></div>
+          <div class="friction__row"><b>Context and handoff</b><span class="hit">58 compactions</span><span data-label="What you say">"Compact when needed." "Handoff to another agent, don't contaminate the directions."</span><span data-label="What to do first">Write STATE, SAVEPOINTS, DECISIONS, BLOCKERS at threshold.</span></div>
+          <div class="friction__row"><b>Deploy and cache</b><span class="hit">45 push / deploy</span><span data-label="What you say">"Push to live." "The site still is green."</span><span data-label="What to do first">Bump <code>?v=N</code>, wait for Pages, fetch the live URL, screenshot.</span></div>
+          <div class="friction__row"><b>Commit policy</b><span class="hit">4 mentions</span><span data-label="What you say">"No commit without asking." "Push when you can."</span><span data-label="What to do first">Ask before commit unless told. Report the savepoint.</span></div>
+          <div class="friction__row"><b>Output lint</b><span class="hit">1 no em dash</span><span data-label="What you say">"Bruh, no em dashes." "Remove the emojis."</span><span data-label="What to do first">Lint output for em dashes, emojis, filler and exact identifiers.</span></div>
+          <div class="friction__row"><b>Don't break anything</b><span class="hit">117 never / don't / stop</span><span data-label="What you say">"Don't break anything. Stop and see everything you done."</span><span data-label="What to do first">Run a regression check before and after. Stop and audit if something breaks.</span></div>
+          <div class="friction__row"><b>Figma quota</b><span class="hit">11 figma</span><span data-label="What you say">"If the MCP is exhausted, use better Playwright."</span><span data-label="What to do first">Fallback to REST API or Playwright. Do not retry a dead MCP.</span></div>
+          <div class="friction__row"><b>Duplicate projects</b><span class="hit">73 github / git / repo</span><span data-label="What you say">"Find the website most far along and delete all others." "Have 1 main."</span><span data-label="What to do first">Keep a canonical registry. Archive duplicates. Redirect old URLs.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 VISUAL LANGUAGE -->
+  <section class="section" id="visual-language" data-section="S.04 / THE VISUAL LANGUAGE">
+    <div class="shell">
+      <div class="section__head" data-reveal>
+        <div class="section__no">S.04</div>
+        <div>
+          <h2 class="section__title">The visual language is specific enough to preflight.</h2>
+          <p class="section__lede">This is the part that is easiest to lose in a generic summary. These are the actual tokens, typefaces, rules and motion grammars from the built sites and design docs.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div data-reveal>
+          <p class="callout callout--wide">"The interface should look constructed rather than decorated."</p>
+          <p class="note">"The unusual quality should come from composition, typography, information architecture and visual relationships." Personal design system brief, 2026-12-20.</p>
+        </div>
+        <div class="prose" data-reveal>
+          <p><strong>Archive Language v0.5.1</strong> is the current personal design system, implemented first in Portfolio Helpdesk. <strong>Ember &amp; Ink</strong> is the parent FinalPortfolio language. <strong>Apon</strong> is the commerce language. <strong>The Archive Library</strong> is the case study layer. They share one rule: structure carries the identity, not decoration.</p>
+          <p>The tokens below are the ones an agent should load before touching a page. They are not suggestions. They are the house style.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:clamp(34px,5vw,56px)" data-reveal>
+        <h3 class="mono" style="font-size:10px;color:var(--text-label);margin:0 0 14px">4.1 / Archive Language v0.5.1 colour roles</h3>
+        <div class="token-grid">
+          <div class="swatch"><div class="swatch__color" style="background:#131009"></div><b>graphite</b><span>#131009 / warm ink, dark ground</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#221B12"></div><b>surface</b><span>#221B12 / raised panels</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#E8E4D8"></div><b>mineral</b><span>#E8E4D8 / filled panels</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#F2EEE2"></div><b>chalk</b><span>#F2EEE2 / page base</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#E4572E"></div><b>signal</b><span>#E4572E / ember orange, signal only</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#9C917C"></div><b>structure</b><span>#9C917C / rules on dark</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#4E4636"></div><b>text secondary</b><span>#4E4636 / body on paper</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#5C5443"></div><b>text label</b><span>#5C5443 / mono labels</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#DBD4C2"></div><b>rule hairline</b><span>#DBD4C2 / minor line</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#CFC8B4"></div><b>rule on fill</b><span>#CFC8B4 / line on cream</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#3E3423"></div><b>dark hairline</b><span>#3E3423 / line on dark</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#EFE3D2"></div><b>dawn</b><span>#EFE3D2 / first light</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#EADCCB"></div><b>dusk</b><span>#EADCCB / day ends warm</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#100f0d"></div><b>Ember bg0</b><span>#100f0d / FinalPortfolio</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#ebe7dd"></div><b>Ember ink</b><span>#ebe7dd / bone text</span></div>
+          <div class="swatch"><div class="swatch__color" style="background:#e4572e"></div><b>Ember ember</b><span>#e4572e / parent accent</span></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:clamp(34px,5vw,56px)">
+        <div data-reveal>
+          <h3 class="mono" style="font-size:10px;color:var(--text-label);margin:0 0 14px">4.2 / Typography and geometry</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Role</th><th>Family</th><th>Rule</th></tr></thead>
+              <tbody>
+                <tr><td>Display</td><td>Space Grotesk</td><td>tight tracking, flat terminals, angular G</td></tr>
+                <tr><td>Body</td><td>IBM Plex Sans</td><td>neutral, readable, 1.6 line height</td></tr>
+                <tr><td>Metadata</td><td>IBM Plex Mono</td><td>uppercase labels, coordinates, numbering</td></tr>
+                <tr><td>Ember display</td><td>Instrument Serif</td><td>parent portfolio voice</td></tr>
+                <tr><td>Ember body</td><td>Instrument Sans</td><td>parent portfolio body</td></tr>
+                <tr><td>Ember mono</td><td>JetBrains Mono</td><td>the record</td></tr>
+                <tr><td>Apon display</td><td>Cormorant Garamond</td><td>Bengali text in Noto Serif Bengali</td></tr>
+                <tr><td>Apon body</td><td>Inter</td><td>48px / 84px grid, 10s ambient thread</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Tracking: display -0.035em, headline -0.025em, label 0.14em. Scale: hero clamp(52px, 8.2vw, 104px), title clamp(40px, 5.6vw, 72px), statement clamp(24px, 3.4vw, 40px), panel clamp(30px, 3.2vw, 42px), section clamp(30px, 3.4vw, 44px). Spacing: 6, 12, 18, 26, 38, 56, 80, 112. Shell 1180px. Radius 0px.</p>
+        </div>
+        <div data-reveal>
+          <h3 class="mono" style="font-size:10px;color:var(--text-label);margin:0 0 14px">4.3 / Motion grammar</h3>
+          <div class="chips">
+            <span class="chip"><b>22</b> named families</span>
+            <span class="chip"><b>7s</b> world beat</span>
+            <span class="chip"><b>63s</b> ambient clock</span>
+            <span class="chip"><b>120ms</b> fast UI</span>
+            <span class="chip"><b>180ms</b> base UI</span>
+            <span class="chip"><b>420ms</b> enter</span>
+            <span class="chip"><b>3-18%</b> organic detune</span>
+            <span class="chip"><b>0</b> shared cadences</span>
+          </div>
+          <p class="note">Mechanical and urban loops land on exact multiples of 7s. Organic life is detuned 3% to 18% off the grid. Machines keep time; living things approximate it. Events answer each other: storm to lights, bell to wire birds, door to notice to lamp, train to crossing lamp and cat. Rare events have a lock so there is one centre of attention. Under <code>prefers-reduced-motion</code>, every loop parks at a valid rest state.</p>
+          <p class="note" style="margin-top:12px">Easings: structural <code>cubic-bezier(0.2, 0.6, 0.3, 1)</code>, sine <code>cubic-bezier(0.45, 0.05, 0.55, 0.95)</code>, spring <code>cubic-bezier(0.3, 1.4, 0.55, 1)</code>, fall <code>cubic-bezier(0.55, 0.05, 0.95, 0.6)</code>.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:clamp(34px,5vw,56px)" data-reveal>
+        <h3 class="mono" style="font-size:10px;color:var(--text-label);margin:0 0 14px">4.4 / Specimen: five access points, one archive</h3>
+        <div class="specimen">
+          <div class="spec spec--signal"><div><div class="spec__no">01</div><div class="spec__cat">The narrative</div><h3>Work</h3><p>Editorial case studies. Problem, thinking, evidence, what it should be.</p></div><div class="spec__coord">DATA: COMMON</div></div>
+          <div class="spec"><div><div class="spec__no">02</div><div class="spec__cat">The relationships</div><h3>Universe</h3><p>The archive drawn as a sky. Objects, moons, windows, exits.</p></div><div class="spec__coord">DATA: COMMON</div></div>
+          <div class="spec"><div><div class="spec__no">03</div><div class="spec__cat">The structure</div><h3>Map</h3><p>The spatial index. Coordinates, labels, keep-out zones.</p></div><div class="spec__coord">DATA: COMMON</div></div>
+          <div class="spec"><div><div class="spec__no">04</div><div class="spec__cat">The identity</div><h3>RPG</h3><p>Character sheet, inventory, skills, quest log. Play leads to proof.</p></div><div class="spec__coord">DATA: COMMON</div></div>
+          <div class="spec"><div><div class="spec__no">05</div><div class="spec__cat">The programmer</div><h3>Terminal</h3><p>The console layer. Tabs, commands, field notes, repo exits.</p></div><div class="spec__coord">DATA: COMMON</div></div>
+        </div>
+      </div>
+
+      <div style="margin-top:clamp(34px,5vw,56px)" data-reveal>
+        <h3 class="mono" style="font-size:10px;color:var(--text-label);margin:0 0 14px">4.5 / Do and don't</h3>
+        <div class="do-dont">
+          <div class="do-dont__col do-dont__col--do">
+            <h3>Do</h3>
+            <ul>
+              <li>Use ember orange as an information signal: live states, lit windows, beacons, crossing lamps, CTAs, entry markers, key phrases.</li>
+              <li>Use mono uppercase metadata, grotesk headings, hairline rules, numbered blocks, asymmetric grids, deliberate alignment shifts.</li>
+              <li>Use real screenshots, real commit subjects, real links and honest gaps.</li>
+              <li>Keep mobile first-class. Recompose for small screens, do not scale down.</li>
+              <li>Respect <code>prefers-reduced-motion</code>. Keep focus states, selection and scrollbars intentional.</li>
+              <li>Keep one archive and many views. Change the perspective, not the facts.</li>
+              <li>Use the smallest change that satisfies the constraint. Keep the rest untouched.</li>
+            </ul>
+          </div>
+          <div class="do-dont__col do-dont__col--dont">
+            <h3>Don't</h3>
+            <ul>
+              <li>Don't use gradients on interface surfaces, glassmorphism, drop shadows, rounded cards, blobs or random floating shapes.</li>
+              <li>Don't use serif or decorative italics in Archive Language.</li>
+              <li>Don't use chartreuse, terracotta, beige, cream, brown or muted gold as the default AI portfolio palette.</li>
+              <li>Don't use generic three-column SaaS layouts or excessive pill tags.</li>
+              <li>Don't use stock concepts, literal Easter eggs or franchise artwork.</li>
+              <li>Don't make a palette-only redesign and call it a redesign.</li>
+              <li>Don't use em dashes. Don't use emojis in the UI. Don't use filler.</li>
+              <li>Don't claim a test, deploy or verification that did not happen.</li>
+              <li>Don't commit without asking unless the user said to push.</li>
+              <li>Don't retry a dead MCP or a broken command blindly. Diagnose first.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 FASTER -->
+  <section class="section" id="faster" data-section="S.05 / WHAT CAN BE DONE FASTER">
+    <div class="shell">
+      <div class="section__head" data-reveal>
+        <div class="section__no">S.05</div>
+        <div>
+          <h2 class="section__title">What can be done faster.</h2>
+          <p class="section__lede">Each opportunity is tied to a signal you already use and an example from the archive. The gain is fewer rounds, not more effort.</p>
+        </div>
+      </div>
+
+      <div class="opps">
+        <article class="opp" data-reveal>
+          <div class="opp__top"><span class="opp__no">01</span><h3>Scope contract</h3></div>
+          <div class="opp__signal"><b>Signal:</b> only, never, don't, keep the rest, remove, one, 1 main</div>
+          <p><b>What you mean:</b> change this one thing and leave everything else alone.</p>
+          <p><b>Preflight:</b> restate the constraint in one line, list the surfaces that must stay untouched, diff only the named surface, report what did not change.</p>
+          <div class="opp__example"><b>Example</b>"Use orange only but keep the rest of the theme same" became a one-token change to <code>--signal</code>, not a redesign. "Remove ALL EXTRA INFO, name and price only" meant strip the card, not restyle it.</div>
+        </article>
+        <article class="opp" data-reveal>
+          <div class="opp__top"><span class="opp__no">02</span><h3>Visual language preflight</h3></div>
+          <div class="opp__signal"><b>Signal:</b> make it look like X, looks AI, not this cheap replica, match the aesthetics</div>
+          <p><b>What you mean:</b> do not build a generic UI. Find the real reference, extract its structure, build a specimen in the house language.</p>
+          <p><b>Preflight:</b> load the tokens and do/don't list, find one real reference, write the structural translation in one sentence, build a small specimen, compare screenshots before scaling.</p>
+          <div class="opp__example"><b>Example</b>GamingPortfolio's six selector consoles: desktop, PSP, PS2, PS Vita, Xbox, NDS. "All elements look AI except functionality" led to the PCB switchboard, the vinyl player, real game icons and movable icons.</div>
+        </article>
+        <article class="opp" data-reveal>
+          <div class="opp__top"><span class="opp__no">03</span><h3>Structure check</h3></div>
+          <div class="opp__signal"><b>Signal:</b> still the same thing, only a filter, redesign, change the structure</div>
+          <p><b>What you mean:</b> change the composition, hierarchy, reading order or interaction, not just the palette.</p>
+          <p><b>Preflight:</b> write the structural change in one sentence before editing. If the sentence is only about colour, stop.</p>
+          <div class="opp__example"><b>Example</b>FinalPortfolio Gate B to Gate F: locked briefs, one structural change per gate, verification screenshots, no palette-only passes. Archive Language's five perspective cards: each card is a variant of one skeleton, not a clone.</div>
+        </article>
+        <article class="opp" data-reveal>
+          <div class="opp__top"><span class="opp__no">04</span><h3>Verification harness</h3></div>
+          <div class="opp__signal"><b>Signal:</b> check, verify, screenshot, playwright, use the browser, check visually</div>
+          <p><b>What you mean:</b> prove it in a real browser at desktop and mobile, not in a unit test.</p>
+          <p><b>Preflight:</b> one reusable <code>verify-visual.mjs</code> project action: 1440, 820, 390 and 320 widths; horizontal overflow; console errors; keyboard focus; reduced motion; screenshots; live URL fetch.</p>
+          <div class="opp__example"><b>Example</b>136 sessions mention screenshots, Playwright, browser, Brave or Chrome. The same script is rewritten in many of them. The helpdesk verification script checks fonts, console, overflow, tab order, details toggle, tracker updates and reduced motion.</div>
+        </article>
+        <article class="opp" data-reveal>
+          <div class="opp__top"><span class="opp__no">05</span><h3>Deploy checklist</h3></div>
+          <div class="opp__signal"><b>Signal:</b> push, deploy, live, the site still is green</div>
+          <p><b>What you mean:</b> ship it, confirm the live URL serves the new build, and do not let cache hide the change.</p>
+          <p><b>Preflight:</b> bump <code>?v=N</code> on assets, commit, push, wait for the Pages or Vercel run, fetch the live URL, screenshot the deployed build, report the commit hash.</p>
+          <div class="opp__example"><b>Example</b>"deploy changes the site still is green" led to <code>?v=4</code> cache-busters and the warm palette swap. Later deploys moved to <code>?v=8</code>.</div>
+        </article>
+        <article class="opp" data-reveal>
+          <div class="opp__top"><span class="opp__no">06</span><h3>Model routing guard</h3></div>
+          <div class="opp__signal"><b>Signal:</b> use NVIDIA for grunt work, subagent should always be Sarvam, never GLM 5.3 Flash</div>
+          <p><b>What you mean:</b> route by task and protect the quota.</p>
+          <p><b>Preflight:</b> a small routing table at session start. Strong model for payments, security, architecture and hard debugging. NVIDIA for grunt work. Sarvam for subagents. Free or cheap models for summaries and breadth. Warn before a paid model is used on a long session.</p>
+          <div class="opp__example"><b>Example</b><code>opencode-go/qwen3.6-plus</code> used 14 sessions and $27.78, 69.2% of all recorded spend. Stars &amp; Pines used 18 sessions and $28.81, 71.7%. The top five sessions cost 75.5% of the total.</div>
+        </article>
+        <article class="opp" data-reveal>
+          <div class="opp__top"><span class="opp__no">07</span><h3>Context handoff at threshold</h3></div>
+          <div class="opp__signal"><b>Signal:</b> compact when needed, handoff to another agent, don't contaminate the directions</div>
+          <p><b>What you mean:</b> preserve the state before the context is gone, and do not let the next agent re-litigate the direction.</p>
+          <p><b>Preflight:</b> at a threshold, write STATE, SAVEPOINTS, DECISIONS, BLOCKERS and the exact next action. Keep the locked brief as the only source of direction. Do not paste the whole chat.</p>
+          <div class="opp__example"><b>Example</b>58 compactions across 34 sessions. The Hermes handoff pack: 499 files, 7.5 MB, 473 sessions as of 2026-12-16. Gate briefs with "do not revisit, soften, reinterpret or improve the locked decisions".</div>
+        </article>
+        <article class="opp" data-reveal>
+          <div class="opp__top"><span class="opp__no">08</span><h3>Canonical registry</h3></div>
+          <div class="opp__signal"><b>Signal:</b> have 1 main, delete all others, remove all traces, find the website most far along</div>
+          <p><b>What you mean:</b> one canonical project, one live URL, one name. Archive the rest.</p>
+          <p><b>Preflight:</b> a registry of projects with canonical repo, live URL, aliases, status and archive links. When a duplicate appears, archive it and redirect the old URL.</p>
+          <div class="opp__example"><b>Example</b>Apon, AponFinal, Cott and Shantipur. FinalPortfolio, SpacePortfolio, RPGPortfolio, StudioPortfolio and GamingPortfolio. "Maut ka mela" appearing where it should not.</div>
+        </article>
+        <article class="opp" data-reveal>
+          <div class="opp__top"><span class="opp__no">09</span><h3>Commit and push policy</h3></div>
+          <div class="opp__signal"><b>Signal:</b> no commit without asking, push when you can, push to live</div>
+          <p><b>What you mean:</b> do not commit or push unless the instruction is explicit. When it is explicit, ship and report the savepoint.</p>
+          <p><b>Preflight:</b> a one-line policy at session start: ask before commit by default; push when told; report commit hash and live URL.</p>
+          <div class="opp__example"><b>Example</b>"no commit without asking" on 2026-08-12. "push it when you can" on 2026-12-20. Both are clear. The agent should not guess between them.</div>
+        </article>
+        <article class="opp" data-reveal>
+          <div class="opp__top"><span class="opp__no">10</span><h3>Output lint</h3></div>
+          <div class="opp__signal"><b>Signal:</b> no em dashes, remove the emojis, exact, only</div>
+          <p><b>What you mean:</b> keep the writing clean and the identifiers exact.</p>
+          <p><b>Preflight:</b> lint the final output for em dashes, emojis, filler, paraphrased identifiers and unverified claims.</p>
+          <div class="opp__example"><b>Example</b>"bruh no em dashes" on 2026-12-17. "remove the emojis and typographies, the mode selector there should ONLY BE text and some symbol" on 2026-12-16.</div>
+        </article>
+        <article class="opp" data-reveal>
+          <div class="opp__top"><span class="opp__no">11</span><h3>"What all" menu</h3></div>
+          <div class="opp__signal"><b>Signal:</b> what all can be done, what all cool thing added, ideate how to make it even more crazy</div>
+          <p><b>What you mean:</b> do not pick one path silently. Show the menu, ranked by impact and effort, then recommend one.</p>
+          <p><b>Preflight:</b> when the user asks "what all", return 3 to 5 options with a one-line trade-off each, and a clear recommendation.</p>
+          <div class="opp__example"><b>Example</b>"what all cool thing added that i might not have understood" on 2026-12-20. "ideate how to make it even more crazy in the respect of how to evolve" on 2026-12-20. The current request is the same shape.</div>
+        </article>
+        <article class="opp" data-reveal>
+          <div class="opp__top"><span class="opp__no">12</span><h3>Case study layer</h3></div>
+          <div class="opp__signal"><b>Signal:</b> case study, problem statement, what was thought, what it should be</div>
+          <p><b>What you mean:</b> show the thinking, not just the output. Use real commit evidence, real screenshots and honest gaps.</p>
+          <p><b>Preflight:</b> every case study has four fields: problem, thinking, evidence, what it should be. Evidence is commit subjects and real screenshots. Gaps are marked, not filled.</p>
+          <div class="opp__example"><b>Example</b>The Archive Library has 20 volumes, four shelves and four reading modes. This volume is the 21st.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 WHAT IT SHOULD BE -->
+  <section class="section" id="should-be" data-section="S.06 / WHAT IT SHOULD BE">
+    <div class="shell">
+      <div class="section__head" data-reveal>
+        <div class="section__no">S.06</div>
+        <div>
+          <h2 class="section__title">The case study should become a working manual, not a PDF.</h2>
+          <p class="section__lede">The cheapest next action is to turn this study into files that load before the first edit, then test inheritance on the next project.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div data-reveal>
+          <div class="blueprint">
+            <div class="file"><code>WORKING-SYSTEM.md</code><p>At the root of every active project. One page: identity, visual language tokens, do/don't, model policy, verification commands, deploy checklist, commit policy, output lint, canonical links.</p></div>
+            <div class="file"><code>visual-language.json</code><p>The machine-readable version of Archive Language v0.5.1 and Ember &amp; Ink. Agents load it before design work.</p></div>
+            <div class="file"><code>verify-visual.mjs</code><p>One project action: 1440, 820, 390, 320; overflow; console; keyboard; reduced motion; screenshots; live URL.</p></div>
+            <div class="file"><code>deploy-checklist.md</code><p>Cache-bust <code>?v=N</code>, commit, push, wait for the run, fetch the live URL, screenshot, report the hash.</p></div>
+            <div class="file"><code>model-policy.md</code><p>Routing table, spend guard, quota notes, fallback order.</p></div>
+            <div class="file"><code>session-to-case-study.py</code><p>Reads the local OpenCode database, extracts prompts, tool calls, models, costs and outcomes, and emits a draft with problem, thinking, evidence and what it should be. This case study is the first output.</p></div>
+            <div class="file"><code>case-study volume</code><p>Problem, thinking, evidence, what it should be. Real commit subjects, real screenshots, honest gaps.</p></div>
+          </div>
+        </div>
+        <div data-reveal>
+          <p class="callout callout--wide">If the next project can inherit the tokens, the rules and the verification harness without re-explaining them, the system works.</p>
+          <p class="note">The first inheritance test: copy <code>WORKING-SYSTEM.md</code> and <code>visual-language.json</code> into FinalPortfolio and Portfolio Helpdesk, then run the next build from those files only. If the first reply names the constraint, the untouched surfaces, the structural change and the verification plan, the case study has done its job.</p>
+          <p class="note" style="margin-top:12px">What success looks like: the first reply names the constraint and the untouched surfaces. The first design move is structural, not a palette swap. The first verification is a screenshot at desktop and mobile, not a claim. The first deploy bumps the cache-buster and checks the live URL. The first model call follows the routing table. The first handoff is a state file, not a summary. The first case study has evidence, not adjectives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 APPENDIX -->
+  <section class="section" id="appendix" data-section="S.07 / APPENDIX">
+    <div class="shell">
+      <div class="section__head" data-reveal>
+        <div class="section__no">S.07</div>
+        <div>
+          <h2 class="section__title">Method, caveats and the one-line version.</h2>
+          <p class="section__lede">Counts are from local databases, not a hosted analytics service. Quotes are verbatim, including typos, because the typos are part of the voice.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="prose" data-reveal>
+          <p><strong>Method.</strong> Parsed the live OpenCode database at <code>C:\Users\swapn\.local\share\opencode\opencode.db</code> and the 2026-12-07 backup at <code>C:\Users\swapn\OpenCode_Backup_20261207_192647\Sessions\opencode\opencode.db</code>. Deduplicated by session id. Included legacy sessions from the backup's older schema. Extracted user messages, assistant text, tool calls, models, costs, compactions and timestamps. Separated short messages (350 characters or fewer) from long messages (pasted briefs and context). Read the built sites and design docs: Portfolio Helpdesk <code>assets/tokens.css</code> and <code>README.md</code>, FinalPortfolio <code>src/site/site.css</code> and <code>src/styles.css</code>, Apon <code>src/styles.css</code>, the Archive Library <code>data.js</code>, <code>app.js</code> and <code>styles.css</code>, and the Hermes handoff pack.</p>
+          <p><strong>Caveats.</strong> Some sessions are empty, one-off tests or connection checks. They are included in the total. Recorded cost is model cost recorded by OpenCode, not subscription spend. Project clusters are heuristic. "Other / system" includes one-off chats, setup tasks and general PC work. The archive cannot prove what was not recorded. Where evidence is missing, this study says so.</p>
+        </div>
+        <div data-reveal>
+          <p class="quote">"You are not asking for more output. You are asking for the system to recognise the constraint, the reference and the evidence before it starts."</p>
+          <p class="note">The one-line version. If the next agent reads this page and the first reply sounds like that, the case study is already working.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <p class="mono" style="margin-bottom:14px">The Archive Library / Volume 21</p>
+        <h2>Built from 542 local sessions. No invented metrics.</h2>
+        <p>Counts from the live OpenCode database and the 2026-12-07 backup, deduplicated. Recorded model spend $40.17. Range 2026-05-12 to 2026-12-20. This page uses Archive Language v0.5.1 tokens: warm ink, paper, ember signal, Space Grotesk, IBM Plex Sans, IBM Plex Mono, zero radius, hairlines.</p>
+        <p class="mono">Swapnil S. Karki / The Archive Library / 2026</p>
+      </div>
+      <div class="footer__links">
+        <a href="case-study.md">Read the full case study (Markdown)</a>
+        <a href="data.json">Open the data (JSON)</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>Volume 21 / Working Method</span>
+      <span>Same information. Different perspective.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tracker = document.getElementById('tracker');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
+  if(!tracker || !sections.length) return;
+  var update = function(){
+    var y = window.scrollY + 120;
+    var current = sections[0];
+    for(var i=0;i<sections.length;i++){
+      if(sections[i].offsetTop <= y) current = sections[i];
+    }
+    var label = current.getAttribute('data-section') || '';
+    var parts = label.split(' / ');
+    tracker.innerHTML = '<b>' + (parts[0] || '') + '</b> / ' + (parts.slice(1).join(' / ') || '');
+  };
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; window.requestAnimationFrame(function(){ update(); ticking = false; }); }
+  }, {passive:true});
+  update();
+
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('is-in'); });
+  }
+})();
+</script>
+</body>
+</html>
